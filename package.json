@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  },
+  "scripts": {
+    "format": "prettier --write \"Index.Html\" \"resources/**/*.{js,css}\" \"package.json\"",
+    "format:check": "prettier --check \"Index.Html\" \"resources/**/*.{js,css}\" \"package.json\""
+  },
+  "devDependencies": {
+    "prettier": "3.9.5"
+  }
+}

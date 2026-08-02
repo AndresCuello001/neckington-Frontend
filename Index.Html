@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Description" content="CRM para la gestion de contactos" />
+    <title>NeckingtonCRM</title>
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./Assets/Css/style.css" />
+    <meta name="theme-color" content="#9900ff" />
+  </head>
+
+  <body>
+    <header>
+      <aside>
+        <div class="btn-group btn-group-sm dropdown">
+          <button
+            type="button"
+            class="btn btn-secondary dropdown-toggle"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Right-aligned menu example
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button">Action</button></li>
+            <li>
+              <button class="dropdown-item" type="button">
+                Another action
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button">
+                Something else here
+              </button>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </header>
+    <main class="container">
+      <section id="crudCards" class="row g-4"></section>
+
+      <section id="dashBoard" class="dashBoard-section">
+        <div class="list-group">
+          <a
+            href="#"
+            class="list-group-item list-group-item-action active" 
+            aria-current="true"
+          >
+            <div class="contacts-banner_header d-flex w-100 justify-content-between dashboard-section">
+              <h5 class="contacts banner_title mb-1">Contactos recientemente agregados.</h5>
+              <small class="contacts banner_count">5</small>
+            </div>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">List group item heading</h5>
+              <small class="text-body-secondary">3 days ago</small>
+            </div>
+            <p class="mb-1">Some placeholder content in a paragraph.</p>
+            <small class="text-body-secondary">
+              And some muted small print.
+            </small>
+          </a>
+          <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">List group item heading</h5>
+              <small class="text-body-secondary">3 days ago</small>
+            </div>
+            <p class="mb-1">Some placeholder content in a paragraph.</p>
+            <small class="text-body-secondary">
+              And some muted small print.
+            </small>
+          </a>
+        </div>
+      </section>
+    </main>
+    <script src="./resources/Js/Ui.js"></script>
+    <script src="./resources/Js/Main.js"></script>
+    <script src="./jquery-4.0.0.min.js"></script>
+
+    <footer>Derechos Reservados Neckington 2024</footer>
+  </body>
+</html>
