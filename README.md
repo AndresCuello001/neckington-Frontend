@@ -1,2 +1,2 @@
 # neckington-Frontend
-Front consumible de proyecto de aprendiza Neckington
+Front consumible de proyecto de aprendizaje Neckington
