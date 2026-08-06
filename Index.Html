@@ -1,86 +1,322 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="Description" content="CRM para la gestion de contactos" />
-    <title>NeckingtonCRM</title>
+    <meta name="description" content="CRM para la gestión de contactos" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d6efd" />
+    <title>Neckington CRM</title>
     <link
       rel="stylesheet"
       href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
     />
-    <meta name="theme-color" content="#9900ff" />
+    <link rel="stylesheet" href="./resources/styles/style.css" />
   </head>
 
   <body>
-    <header>
-      <aside>
-        <div class="btn-group btn-group-sm dropdown">
-          <button
-            type="button"
-            class="btn btn-secondary dropdown-toggle"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            Right-aligned menu example
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li><button class="dropdown-item" type="button">Action</button></li>
-            <li>
-              <button class="dropdown-item" type="button">
-                Another action
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button">
-                Something else here
-              </button>
-            </li>
-          </ul>
-        </div>
-      </aside>
-    </header>
-    <main class="container">
-      <section id="crudCards" class="row g-4"></section>
+    <div class="crm-layout">
+      <aside class="crm-sidebar" aria-label="Navegación principal">
+        <a
+          class="crm-brand"
+          href="./Index.Html"
+          aria-label="Recargar la página de inicio de Neckington"
+        >
+          Neckington CRM
+        </a>
 
-      <section id="dashBoard" class="dashBoard-section">
-        <div class="list-group">
+        <nav class="crm-sidebar__navigation" aria-label="Secciones del CRM">
           <a
-            href="#"
-            class="list-group-item list-group-item-action active" 
-            aria-current="true"
+            class="crm-sidebar__link crm-sidebar__link--active"
+            href="#contacts"
+            aria-current="page"
           >
-            <div class="contacts-banner_header d-flex w-100 justify-content-between dashboard-section">
-              <h5 class="contacts banner_title mb-1">Contactos recientemente agregados.</h5>
-              <small class="contacts banner_count">5</small>
-            </div>
+            Contactos
           </a>
-          <a href="#" class="list-group-item list-group-item-action">
-            <div class="d-flex w-100 justify-content-between">
-              <h5 class="mb-1">List group item heading</h5>
-              <small class="text-body-secondary">3 days ago</small>
-            </div>
-            <p class="mb-1">Some placeholder content in a paragraph.</p>
-            <small class="text-body-secondary">
-              And some muted small print.
-            </small>
-          </a>
-          <a href="#" class="list-group-item list-group-item-action">
-            <div class="d-flex w-100 justify-content-between">
-              <h5 class="mb-1">List group item heading</h5>
-              <small class="text-body-secondary">3 days ago</small>
-            </div>
-            <p class="mb-1">Some placeholder content in a paragraph.</p>
-            <small class="text-body-secondary">
-              And some muted small print.
-            </small>
-          </a>
-        </div>
-      </section>
-    </main>
-    <script src="./resources/Js/Ui.js"></script>
-    <script src="./resources/Js/Main.js"></script>
-    <script src="./jquery-4.0.0.min.js"></script>
+          <a class="crm-sidebar__link" href="#dashboard">Actividad</a>
+        </nav>
+      </aside>
 
-    <footer>Derechos Reservados Neckington 2024</footer>
+      <div class="crm-workspace">
+        <header class="crm-header">
+          <div class="crm-header__content">
+            <h1 id="contacts-title" class="crm-page-title">
+              Gestiona tus contactos
+            </h1>
+
+            <nav class="crm-header__account" aria-label="Opciones de cuenta">
+              <a class="crm-feedback" href="#feedback">Feedback</a>
+              <div class="dropdown profile-dropdown">
+                <button
+                  class="profile-trigger btn dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span class="profile-avatar" aria-hidden="true">A</span>
+                  <span class="profile-name">Andrés</span>
+                </button>
+
+                <ul
+                  class="dropdown-menu dropdown-menu-end profile-dropdown__menu"
+                >
+                  <li>
+                    <h6 class="dropdown-header">My Account</h6>
+                  </li>
+                  <li><a class="dropdown-item" href="#profile">Profile</a></li>
+                  <li><a class="dropdown-item" href="#billing">Billing</a></li>
+                  <li>
+                    <a class="dropdown-item" href="#settings">Settings</a>
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider" />
+                  </li>
+                  <li><a class="dropdown-item" href="#logout">Log out</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </header>
+
+        <main
+          id="contacts"
+          class="crm-container"
+          aria-labelledby="contacts-title"
+        >
+          <section class="actions-section" aria-label="Acciones de contactos">
+            <div id="actionCards" class="row g-4"></div>
+          </section>
+
+          <section
+            id="dashboard"
+            class="dashboard-section"
+            aria-labelledby="recent-contacts-title"
+          >
+            <div class="list-group contacts-list">
+              <div class="list-group-item contacts-banner">
+                <div class="contacts-banner__header">
+                  <h2 id="recent-contacts-title" class="contacts-banner__title">
+                    Contactos recientemente agregados.
+                  </h2>
+                  <small
+                    id="recentContactsCount"
+                    class="contacts-banner__count"
+                  >
+                    0
+                  </small>
+                </div>
+              </div>
+
+              <div
+                id="recentContacts"
+                class="contacts-list__items"
+                role="list"
+              ></div>
+              <p
+                id="dashboardStatus"
+                class="visually-hidden"
+                aria-live="polite"
+              ></p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="crm-footer">Derechos reservados Neckington 2024</footer>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="createContactModal"
+      tabindex="-1"
+      aria-labelledby="createContactModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content contact-form-modal">
+          <div class="modal-header">
+            <div>
+              <h2 id="createContactModalTitle" class="modal-title fs-5">
+                Agregar contacto
+              </h2>
+              <p class="contact-form-modal__subtitle">
+                Completa los datos para registrar un nuevo contacto.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+
+          <div
+            id="createContactLoading"
+            class="create-contact-loader"
+            role="status"
+            aria-live="polite"
+          >
+            <span
+              class="create-contact-loader__spinner"
+              aria-hidden="true"
+            ></span>
+            <p class="create-contact-loader__text">Cargando formulario…</p>
+          </div>
+
+          <form id="createContactForm" novalidate hidden>
+            <div class="modal-body contact-form-modal__body">
+              <div
+                id="createContactError"
+                class="alert alert-danger d-none"
+                role="alert"
+              ></div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="contactFirstName">
+                    Nombre
+                  </label>
+                  <input
+                    class="form-control"
+                    id="contactFirstName"
+                    name="firstName"
+                    type="text"
+                    minlength="2"
+                    maxlength="60"
+                    autocomplete="given-name"
+                    required
+                  />
+                  <div class="invalid-feedback">Escribe el nombre.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label" for="contactLastName">
+                    Apellido
+                  </label>
+                  <input
+                    class="form-control"
+                    id="contactLastName"
+                    name="lastName"
+                    type="text"
+                    minlength="2"
+                    maxlength="60"
+                    autocomplete="family-name"
+                    required
+                  />
+                  <div class="invalid-feedback">Escribe el apellido.</div>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="contactPhone">Teléfono</label>
+                <input
+                  class="form-control"
+                  id="contactPhone"
+                  name="phone"
+                  type="tel"
+                  minlength="7"
+                  maxlength="10"
+                  autocomplete="tel"
+                />
+                <div class="invalid-feedback">
+                  El teléfono no puede superar 10 caracteres.
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="contactEmail">
+                  Correo electrónico
+                </label>
+                <input
+                  class="form-control"
+                  id="contactEmail"
+                  name="userEmail"
+                  type="email"
+                  maxlength="120"
+                  autocomplete="email"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Escribe un correo electrónico válido.
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" for="contactAddress">Dirección</label>
+                <input
+                  class="form-control"
+                  id="contactAddress"
+                  name="address"
+                  type="text"
+                  maxlength="60"
+                  autocomplete="street-address"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Escribe una dirección de hasta 60 caracteres.
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="contactWorkNumber">
+                    Teléfono laboral
+                    <span class="text-body-secondary">(opcional)</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    id="contactWorkNumber"
+                    name="workNumber"
+                    type="tel"
+                    maxlength="20"
+                    autocomplete="tel"
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label" for="contactDateOfBirth">
+                    Fecha de nacimiento
+                    <span class="text-body-secondary">(opcional)</span>
+                  </label>
+                  <input
+                    class="form-control"
+                    id="contactDateOfBirth"
+                    name="dateOfBirth"
+                    type="date"
+                    autocomplete="bday"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button
+                id="createContactSubmit"
+                type="submit"
+                class="btn btn-primary"
+              >
+                <span
+                  class="spinner-border spinner-border-sm d-none"
+                  aria-hidden="true"
+                ></span>
+                <span class="create-contact-submit__label">
+                  Guardar contacto
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./resources/scripts/app.js"></script>
   </body>
 </html>
