@@ -1,4 +1,4 @@
-const DEFAULT_API_BASE_URL = "http://localhost:5202";
+const DEFAULT_API_BASE_URL = "https://localhost:7062";
 
 export const API_BASE_URL = (
   globalThis.NECKINGTON_API_URL ?? DEFAULT_API_BASE_URL

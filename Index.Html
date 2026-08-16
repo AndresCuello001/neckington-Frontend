@@ -10,38 +10,79 @@
       rel="stylesheet"
       href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./resources/styles/style.css" />
   </head>
 
   <body>
     <div class="crm-layout">
       <aside class="crm-sidebar" aria-label="Navegación principal">
-        <a
-          class="crm-brand"
-          href="./Index.Html"
-          aria-label="Recargar la página de inicio de Neckington"
-        >
-          Neckington CRM
-        </a>
+        <div class="crm-sidebar__top">
+          <a
+            class="crm-brand"
+            href="./Index.Html"
+            aria-label="Recargar la página de inicio de Neckington"
+          >
+            <span class="crm-brand__label">Neckington</span>
+          </a>
+        </div>
 
-        <nav class="crm-sidebar__navigation" aria-label="Secciones del CRM">
+        <nav
+          id="sidebarNavigation"
+          class="crm-sidebar__navigation"
+          aria-label="Secciones del CRM"
+        >
           <a
             class="crm-sidebar__link crm-sidebar__link--active"
             href="#contacts"
             aria-current="page"
           >
-            Contactos
+            <span class="crm-sidebar__link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 20v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                />
+              </svg>
+            </span>
+            <span class="crm-sidebar__link-label">Contactos</span>
           </a>
-          <a class="crm-sidebar__link" href="#dashboard">Actividad</a>
+          <a class="crm-sidebar__link" href="#dashboard">
+            <span class="crm-sidebar__link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 3v18h18M7 16l4-5 3 3 5-7" />
+              </svg>
+            </span>
+            <span class="crm-sidebar__link-label">Actividad</span>
+          </a>
         </nav>
       </aside>
 
       <div class="crm-workspace">
         <header class="crm-header">
           <div class="crm-header__content">
-            <h1 id="contacts-title" class="crm-page-title">
-              Gestiona tus contactos
-            </h1>
+            <div class="crm-header__title-group">
+              <button
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                type="button"
+                aria-controls="sidebarNavigation"
+                aria-expanded="true"
+                title="Ocultar menú lateral"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span class="sidebar-toggle__label">Ocultar menú</span>
+              </button>
+              <h1 id="contacts-title" class="crm-page-title">
+                Gestiona tus contactos
+              </h1>
+            </div>
 
             <nav class="crm-header__account" aria-label="Opciones de cuenta">
               <a class="crm-feedback" href="#feedback">Feedback</a>
@@ -121,6 +162,65 @@
         </main>
 
         <footer class="crm-footer">Derechos reservados Neckington 2024</footer>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="contactsDirectoryModal"
+      tabindex="-1"
+      aria-labelledby="contactsDirectoryTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content contacts-directory-modal">
+          <header class="modal-header contacts-directory-modal__header">
+            <div>
+              <p class="contacts-directory-modal__eyebrow">Directorio</p>
+              <h2 id="contactsDirectoryTitle" class="modal-title">
+                Todos los contactos
+              </h2>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar directorio de contactos"
+            ></button>
+          </header>
+
+          <div class="modal-body contacts-directory-modal__body">
+            <div class="contacts-directory__toolbar">
+              <div>
+                <label class="visually-hidden" for="contactsDirectorySearch">
+                  Buscar contactos
+                </label>
+                <input
+                  id="contactsDirectorySearch"
+                  class="form-control contacts-directory__search"
+                  type="search"
+                  placeholder="Buscar por nombre, correo o teléfono"
+                  autocomplete="off"
+                />
+              </div>
+              <p id="contactsDirectoryCount" class="contacts-directory__count">
+                0 contactos
+              </p>
+            </div>
+
+            <section
+              id="contactsDirectoryList"
+              class="contacts-directory__content"
+              aria-live="polite"
+              aria-label="Lista de todos los contactos"
+            ></section>
+            <p
+              id="contactsDirectoryStatus"
+              class="visually-hidden"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
       </div>
     </div>
 

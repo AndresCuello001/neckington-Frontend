@@ -1,4 +1,6 @@
-  export class ApiError extends Error {
+import { getAccessToken } from "./authSession.js";
+
+export class ApiError extends Error {
   constructor(message, { status = 0, details = null } = {}) {
     super(message);
     this.name = "ApiError";
@@ -30,6 +32,9 @@ export async function request(url, options = {}) {
       ...options,
       headers: {
         Accept: "application/json",
+        ...(getAccessToken()
+          ? { Authorization: `Bearer ${getAccessToken()}` }
+          : {}),
         ...(options.body ? { "Content-Type": "application/json" } : {}),
         ...options.headers,
       },
@@ -45,7 +50,9 @@ export async function request(url, options = {}) {
 
   if (!response.ok) {
     throw new ApiError(
-      body?.message ?? `La API respondió con el estado ${response.status}.`,
+      body?.message ??
+        body?.title ??
+        `La API respondió con el estado ${response.status}.`,
       {
         status: response.status,
         details: body?.details ?? body,

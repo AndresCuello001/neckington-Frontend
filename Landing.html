@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Crea una cuenta en Neckington CRM" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d6efd" />
+    <title>Crea tu cuenta · Neckington CRM</title>
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./resources/styles/landing.css" />
+  </head>
+
+  <body class="landing-page">
+    <main class="landing-layout">
+      <section class="landing-intro" aria-labelledby="landing-title">
+        <a class="landing-brand" href="./Landing.html">Neckington</a>
+        <div class="landing-intro__content">
+          <p class="landing-intro__eyebrow">CRM para equipos</p>
+          <h1 id="landing-title">Tus contactos, siempre organizados.</h1>
+          <p>
+            Crea tu cuenta y empieza a gestionar la información de tus clientes
+            desde un solo lugar.
+          </p>
+          <ul class="landing-intro__benefits">
+            <li>Directorio de contactos centralizado.</li>
+            <li>Registro rápido y seguro.</li>
+            <li>Acceso desde cualquier navegador.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="register-panel" aria-labelledby="register-title">
+        <div class="register-card">
+          <p class="register-card__eyebrow">Comienza ahora</p>
+          <h2 id="register-title">Crea tu cuenta</h2>
+          <p class="register-card__description">
+            Completa tus datos. Luego podrás iniciar sesión.
+          </p>
+
+          <form id="registerForm" class="register-form" novalidate>
+            <div
+              id="registerError"
+              class="alert alert-danger d-none"
+              role="alert"
+            ></div>
+
+            <div>
+              <label class="form-label" for="registerDisplayName">
+                Nombre para mostrar
+              </label>
+              <input
+                id="registerDisplayName"
+                class="form-control"
+                name="displayName"
+                type="text"
+                autocomplete="name"
+                maxlength="120"
+                required
+                autofocus
+              />
+              <div class="invalid-feedback">Escribe tu nombre.</div>
+            </div>
+
+            <div>
+              <label class="form-label" for="registerEmail">
+                Correo electrónico
+              </label>
+              <input
+                id="registerEmail"
+                class="form-control"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="120"
+                required
+              />
+              <div class="invalid-feedback">Escribe un correo válido.</div>
+            </div>
+
+            <div>
+              <label class="form-label" for="registerPassword"
+                >Contraseña</label
+              >
+              <input
+                id="registerPassword"
+                class="form-control"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <div class="invalid-feedback">
+                La contraseña debe tener al menos 6 caracteres.
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="registerPasswordConfirmation">
+                Confirma tu contraseña
+              </label>
+              <input
+                id="registerPasswordConfirmation"
+                class="form-control"
+                name="passwordConfirmation"
+                type="password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+              />
+              <div class="invalid-feedback">
+                Las contraseñas deben coincidir.
+              </div>
+            </div>
+
+            <button
+              id="registerSubmit"
+              class="btn register-form__submit"
+              type="submit"
+            >
+              <span
+                class="spinner-border spinner-border-sm d-none"
+                aria-hidden="true"
+              ></span>
+              <span class="register-submit__label">Crear cuenta</span>
+            </button>
+          </form>
+
+          <p class="register-card__login">
+            ¿Ya tienes una cuenta? <a href="./Login.html">Inicia sesión</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./resources/scripts/register.js"></script>
+  </body>
+</html>

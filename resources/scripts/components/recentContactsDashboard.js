@@ -77,6 +77,9 @@ export function createRecentContactsDashboard({
   return {
     add,
     render,
+    showEmpty(message = "Aún no hay contactos recientes para mostrar.") {
+      showMessage(message, "empty");
+    },
     showError(message) {
       showMessage(message, "error");
     },

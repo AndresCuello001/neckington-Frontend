@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Inicia sesión en Neckington CRM" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d6efd" />
+    <title>Iniciar sesión · Neckington CRM</title>
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./resources/styles/login.css" />
+  </head>
+
+  <body class="auth-page">
+    <main class="auth-page__content">
+      <section class="auth-card" aria-labelledby="login-title">
+        <a class="auth-brand" href="./Login.html">Neckington</a>
+        <p class="auth-card__eyebrow">Gestión de contactos</p>
+        <h1 id="login-title" class="auth-card__title">Bienvenido de vuelta</h1>
+        <p class="auth-card__description">
+          Ingresa tus credenciales para continuar al CRM.
+        </p>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div
+            id="loginError"
+            class="alert alert-danger d-none"
+            role="alert"
+          ></div>
+
+          <div>
+            <label class="form-label" for="loginEmail"
+              >Correo electrónico</label
+            >
+            <input
+              id="loginEmail"
+              class="form-control"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="120"
+              required
+              autofocus
+            />
+            <div class="invalid-feedback">Escribe un correo válido.</div>
+          </div>
+
+          <div>
+            <div class="auth-form__password-label">
+              <label class="form-label" for="loginPassword">Contraseña</label>
+              <a href="#recover-password">¿Olvidaste tu contraseña?</a>
+            </div>
+            <input
+              id="loginPassword"
+              class="form-control"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="1"
+              required
+            />
+            <div class="invalid-feedback">Escribe tu contraseña.</div>
+          </div>
+
+          <button id="loginSubmit" class="btn auth-form__submit" type="submit">
+            <span
+              class="spinner-border spinner-border-sm d-none"
+              aria-hidden="true"
+            ></span>
+            <span class="login-submit__label">Iniciar sesión</span>
+          </button>
+        </form>
+
+        <p class="auth-card__register">
+          ¿Aún no tienes una cuenta? <a href="./Landing.html">Regístrate</a>
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./resources/scripts/login.js"></script>
+  </body>
+</html>
