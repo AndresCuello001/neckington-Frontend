@@ -28,7 +28,7 @@ function hideError() {
   errorElement.textContent = "";
   errorElement.classList.add("d-none");
 }
-
+ 
 function getErrorMessage(error) {
   const validationErrors = error?.details?.errors;
 

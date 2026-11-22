@@ -24,7 +24,20 @@ function createCell(text, className = "") {
   return cell;
 }
 
-function createContactRow(contact) {
+function createSelectionCell(contact, actionLabel) {
+  const cell = document.createElement("td");
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "btn contacts-directory__select-button";
+  button.dataset.contactId = String(contact.id);
+  button.textContent = actionLabel;
+  button.setAttribute("aria-label", `${actionLabel}: ${fullName(contact)}`);
+  cell.append(button);
+  return cell;
+}
+
+function createContactRow(contact, actionLabel) {
   const row = document.createElement("tr");
   row.append(
     createCell(fullName(contact), "contacts-directory__name"),
@@ -32,6 +45,11 @@ function createContactRow(contact) {
     createCell(contact.phoneNumber),
     createCell(contact.address),
   );
+
+  if (actionLabel) {
+    row.append(createSelectionCell(contact, actionLabel));
+  }
+
   return row;
 }
 
@@ -46,9 +64,17 @@ export function createContactsDirectory({
   container,
   countElement,
   statusElement,
+  onContactSelected,
 }) {
   let contacts = [];
   let searchTerm = "";
+  let selectionMode = "view";
+
+  function actionLabel() {
+    if (selectionMode === "edit-contact") return "Elegir para editar";
+    if (selectionMode === "delete-contact") return "Elegir para eliminar";
+    return null;
+  }
 
   function updateCount(total = contacts.length) {
     countElement.textContent = `${total} ${total === 1 ? "contacto" : "contactos"}`;
@@ -73,6 +99,7 @@ export function createContactsDirectory({
       return;
     }
 
+    const selectionActionLabel = actionLabel();
     const tableWrapper = document.createElement("div");
     tableWrapper.className =
       "table-responsive contacts-directory__table-wrapper";
@@ -86,22 +113,44 @@ export function createContactsDirectory({
           <th scope="col">Correo</th>
           <th scope="col">Teléfono</th>
           <th scope="col">Dirección</th>
+          ${selectionActionLabel ? '<th scope="col">Acción</th>' : ""}
         </tr>
       </thead>
     `;
 
     const tableBody = document.createElement("tbody");
-    filteredContacts.forEach((contact) =>
-      tableBody.append(createContactRow(contact)),
-    );
+    filteredContacts.forEach((contact) => {
+      tableBody.append(createContactRow(contact, selectionActionLabel));
+    });
     table.append(tableBody);
     tableWrapper.append(table);
     container.replaceChildren(tableWrapper);
   }
 
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-contact-id]");
+    if (!button) return;
+
+    const contact = contacts.find(
+      (item) => item.id === Number(button.dataset.contactId),
+    );
+
+    if (contact) {
+      onContactSelected(contact, selectionMode);
+    }
+  });
+
   return {
     render(initialContacts) {
       contacts = [...initialContacts];
+      render();
+    },
+    setSelectionMode(mode) {
+      selectionMode = mode;
+      statusElement.textContent =
+        mode === "view"
+          ? "Directorio de contactos abierto."
+          : "Selecciona un contacto de la tabla.";
       render();
     },
     setSearchTerm(value) {

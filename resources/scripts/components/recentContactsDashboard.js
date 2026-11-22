@@ -14,17 +14,19 @@ export function createRecentContactsDashboard({
   container,
   countElement,
   statusElement,
+  refreshButton,
 }) {
   let contacts = [];
 
   function updateCount() {
-    countElement.textContent = contacts.length;
+    countElement.textContent = `${contacts.length} ${contacts.length === 1 ? "contacto" : "contactos"}`;
   }
 
   function showMessage(message, type) {
     contacts = [];
     container.replaceChildren(createDashboardMessage(message, type));
     updateCount();
+    statusElement.textContent = message;
   }
 
   function render(initialContacts) {
@@ -48,6 +50,7 @@ export function createRecentContactsDashboard({
 
     container.replaceChildren(fragment);
     updateCount();
+    statusElement.textContent = `${contacts.length} contactos recientes disponibles.`;
   }
 
   function add(contact) {
@@ -85,6 +88,13 @@ export function createRecentContactsDashboard({
     },
     showLoading() {
       showMessage("Cargando contactos...", "loading");
+    },
+    setRefreshing(isRefreshing) {
+      refreshButton.disabled = isRefreshing;
+      refreshButton.setAttribute("aria-busy", String(isRefreshing));
+      refreshButton.querySelector("span").textContent = isRefreshing
+        ? "Actualizando..."
+        : "Actualizar";
     },
   };
 }

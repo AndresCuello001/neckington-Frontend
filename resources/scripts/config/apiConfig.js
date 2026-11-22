@@ -1,13 +1,17 @@
-const DEFAULT_API_BASE_URL = "https://localhost:7062";
+const ApiBaseUrl = 'https://localhost:'
 
-export const API_BASE_URL = (
-  globalThis.NECKINGTON_API_URL ?? DEFAULT_API_BASE_URL
-).replace(/\/$/, "");
+export const ApiBaseURL = (globalThis.NECKINGTON_API_URL ?? ApiBaseUrl).replace(
+  /\/$/,
+  ''
+)
 
 export const CONTACT_ENDPOINTS = {
-  getAll: `${API_BASE_URL}/api/Contacts/GetContacts`,
-  create: `${API_BASE_URL}/api/Contacts/CreateContact`,
-  byId(id) {
-    return `${API_BASE_URL}/api/Contacts/${id}`;
+  getAll: `${ApiBaseURL}/api/Contacts/GetContacts`,
+  recent(limit = 5) {
+    return `${ApiBaseURL}/api/Contacts/recent?limit=${encodeURIComponent(limit)}`
   },
-};
+  create: `${ApiBaseURL}/api/Contacts/CreateContact`,
+  byId(id) {
+    return `${ApiBaseURL}/api/Contacts/${id}`
+  },
+}

@@ -63,7 +63,7 @@
                 name="displayName"
                 type="text"
                 autocomplete="name"
-                maxlength="120"
+                maxlength="100"
                 required
                 autofocus
               />
@@ -87,20 +87,20 @@
             </div>
 
             <div>
-              <label class="form-label" for="registerPassword"
-                >Contraseña</label
-              >
+              <label class="form-label" for="registerPassword">
+                Contraseña
+              </label>
               <input
                 id="registerPassword"
                 class="form-control"
                 name="password"
                 type="password"
                 autocomplete="new-password"
-                minlength="6"
+                minlength="8"
                 required
               />
               <div class="invalid-feedback">
-                La contraseña debe tener al menos 6 caracteres.
+                La contraseña debe tener al menos 8 caracteres.
               </div>
             </div>
 
@@ -114,7 +114,7 @@
                 name="passwordConfirmation"
                 type="password"
                 autocomplete="new-password"
-                minlength="6"
+                minlength="8"
                 required
               />
               <div class="invalid-feedback">

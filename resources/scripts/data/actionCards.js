@@ -8,6 +8,15 @@ export const actionCards = [
     action: "load-contacts",
   },
   {
+    title: "Buscar contacto",
+    description:
+      "Encuentra rápidamente un contacto por nombre, correo o teléfono.",
+    operation: "Búsqueda de registros",
+    buttonText: "Abrir buscador",
+    buttonClass: "btn-primary",
+    action: "search-contacts",
+  },
+  {
     title: "Agregar contacto",
     description: "Agrega un nuevo contacto a la lista.",
     operation: "Creación de registro",
@@ -31,5 +40,14 @@ export const actionCards = [
     buttonText: "Eliminar contacto",
     buttonClass: "btn-danger",
     action: "delete-contact",
+  },
+  {
+    title: "Actualizar actividad",
+    description:
+      "Sincroniza los contactos recientes mostrados en el dashboard.",
+    operation: "Consulta de actividad",
+    buttonText: "Actualizar dashboard",
+    buttonClass: "btn-primary",
+    action: "refresh-activity",
   },
 ];

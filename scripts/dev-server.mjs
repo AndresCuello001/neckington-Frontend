@@ -40,7 +40,9 @@ createServer(async (request, response) => {
     }
 
     response.writeHead(200, {
-      "Content-Type": contentTypes[extname(filePath)] || "application/octet-stream",
+      "Content-Type":
+        contentTypes[extname(filePath).toLowerCase()] ||
+        "application/octet-stream",
     });
     createReadStream(filePath).pipe(response);
   } catch {

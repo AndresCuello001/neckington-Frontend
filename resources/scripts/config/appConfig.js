@@ -1,3 +1,4 @@
-// Mientras desarrollas la interfaz sin base de datos, conserva este valor en true.
-// Cuando el backend ASP.NET esté disponible, cámbialo a false.
-export const USE_MOCK_CONTACTS = true;
+// Actívalo solo cuando quieras practicar la interfaz sin depender de la API.
+export const USE_MOCK_CONTACTS = false;
+
+export const APP_MODE = "demo";

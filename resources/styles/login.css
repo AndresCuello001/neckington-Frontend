@@ -26,17 +26,58 @@ body.auth-page {
 .auth-page__content {
   display: grid;
   min-height: 100vh;
-  padding: 24px;
+  padding: clamp(20px, 4vw, 56px);
+  background-color: #f5f4f0;
+  background-image:
+    linear-gradient(rgb(71 85 105 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(71 85 105 / 4%) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-family: "Manrope", Inter, system-ui, sans-serif;
   place-items: center;
 }
 
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+  width: min(100%, 1120px);
+  min-height: 680px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dbe1e5;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgb(30 41 59 / 12%);
+}
+
 .auth-card {
-  width: min(100%, 440px);
-  padding: clamp(32px, 6vw, 48px);
+  width: 100%;
+  max-width: 500px;
+  align-self: center;
+  justify-self: center;
+  padding: clamp(32px, 5vw, 64px);
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgb(15 23 42 / 12%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.auth-visual {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100%;
+  padding: clamp(32px, 5vw, 64px);
+  color: #fff;
+  background: linear-gradient(0deg, rgb(15 23 42 / 90%), rgb(15 23 42 / 5%) 75%), url('/images/neckington-login-v2.png') center / cover;
+}
+
+.auth-visual__content { max-width: 440px; }
+.auth-visual__eyebrow { color: #e2e8f0; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+.auth-visual h2 { margin: 16px 0; font-size: clamp(27px, 3vw, 38px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+.auth-visual__content > p:last-child { margin: 0; color: #e2e8f0; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .auth-layout { grid-template-columns: 1fr; min-height: 0; }
+  .auth-visual { min-height: 280px; padding: 28px; }
+  .auth-visual h2 { font-size: 25px; }
 }
 
 .auth-brand {

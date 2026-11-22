@@ -4,7 +4,7 @@ export function createActionCard(card) {
     : "";
 
   return `
-    <div class="col-12 col-md-6 col-xl-3">
+    <div class="col-12 col-md-6 col-xl-4">
       <article class="card action-card" data-action-card="${card.action}">
         <div class="card-body">
           <h2 class="action-card__title">${card.title}</h2>

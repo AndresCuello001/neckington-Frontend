@@ -6,7 +6,9 @@ function setSubmitting(submitButton, isSubmitting) {
     .querySelector(".spinner-border")
     .classList.toggle("d-none", !isSubmitting);
   submitButton.querySelector(".create-contact-submit__label").textContent =
-    isSubmitting ? "Guardando..." : "Guardar contacto";
+    isSubmitting
+      ? (submitButton.dataset.submittingLabel ?? "Guardando...")
+      : (submitButton.dataset.idleLabel ?? "Guardar contacto");
 }
 
 function showError(errorElement, message) {
@@ -30,7 +32,7 @@ export function setupCreateContactForm({
   submitButton,
   errorElement,
   loadingElement,
-  onCreate,
+  onSubmit,
 }) {
   const modal = window.bootstrap.Modal.getOrCreateInstance(modalElement);
   let loadingTimerId;
@@ -54,7 +56,10 @@ export function setupCreateContactForm({
 
     try {
       const contact = mapContactFormToApi(new FormData(form));
-      await onCreate(contact);
+      await onSubmit(contact, {
+        id: Number(form.dataset.contactId) || null,
+        mode: form.dataset.mode ?? "create",
+      });
       modal.hide();
     } catch (error) {
       showError(errorElement, error.message);
