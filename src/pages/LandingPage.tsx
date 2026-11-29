@@ -8,33 +8,33 @@ export default function LandingPage() {
           Neckington
         </Link>
         <div className="landing-intro__content">
-          <p className="landing-intro__eyebrow">CRM para equipos</p>
+          <p className="landing-intro__eyebrow">Tu espacio de trabajo</p>
           <h1 id="landing-title">Tus contactos, siempre organizados.</h1>
           <p>
             Gestiona la información de tus clientes desde un único espacio de
             trabajo.
           </p>
           <ul className="landing-intro__benefits">
-            <li>Directorio de contactos centralizado.</li>
-            <li>Operaciones claras para crear, editar y eliminar.</li>
-            <li>Actividad reciente disponible para el equipo.</li>
+            <li>Directorios de contactos centralizados.</li>
+            <li>Agenda para clientes.</li>
+            <li>Cartera para cada uno de tus clientes.</li>
           </ul>
         </div>
       </section>
 
-      <section className="register-panel" aria-labelledby="migration-title">
+      <section className="register-panel" aria-labelledby="welcome-title">
         <div className="register-card">
-          <p className="register-card__eyebrow">Migración React</p>
-          <h2 id="migration-title">CRM en construcción</h2>
+          <p className="register-card__eyebrow">Neckington <span className="register-card__beta">Beta</span></p>
+          <h2 id="welcome-title">Bienvenido a Neckington</h2>
           <p className="register-card__description">
-            La primera fase React ya incluye rutas, la carcasa del CRM, cards
-            reutilizables y actividad reciente.
+            Inicia sesión para acceder a tu espacio de contactos.
           </p>
-          <Link className="btn register-form__submit" to="/login">
-            Iniciar sesión
-          </Link>
+          <div className="register-access" aria-label="Opciones de acceso">
+            <Link className="register-access__option" to="/login"><span>Empresa</span><small>Iniciar sesión</small><span aria-hidden="true">→</span></Link>
+            <Link className="register-access__option" to="/login"><span>Cliente</span><small>Iniciar sesión</small><span aria-hidden="true">→</span></Link>
+          </div>
           <p className="register-card__login">
-            <Link to="/register">Crear cuenta</Link>
+            ¿Aún no tienes cuenta? <Link to="/register">Regístrate</Link>
           </p>
         </div>
       </section>

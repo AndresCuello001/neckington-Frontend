@@ -1,8 +1,37 @@
 import { apiBaseUrl } from "./apiConfig.ts";
 import { request } from "./httpClient.ts";
-import { clearSession, getSession, saveSession } from "./session.ts";
+import {
+  clearSession,
+  getSession,
+  saveSession,
+  type SessionUser,
+} from "./session.ts";
 
 export { getSession };
+
+function getSessionUser(value: unknown, fallbackEmail: string): SessionUser {
+  const record =
+    value && typeof value === "object"
+      ? (value as Record<string, unknown>)
+      : {};
+
+  return {
+    id: typeof record.id === "string" ? record.id : null,
+    displayName:
+      typeof record.displayName === "string" && record.displayName.trim()
+        ? record.displayName.trim()
+        : null,
+    email:
+      typeof record.email === "string" && record.email.trim()
+        ? record.email.trim()
+        : fallbackEmail,
+    role:
+      record.role === "Admin" || record.role === "Supervisor"
+        ? record.role
+        : "User",
+  };
+}
+
 export async function login(credentials: { email: string; password: string }) {
   const response = await request(`${apiBaseUrl}/api/auth/login`, {
     method: "POST",
@@ -23,7 +52,7 @@ export async function login(credentials: { email: string; password: string }) {
     accessToken,
     expiresAtUtc:
       typeof body.expiresAtUtc === "string" ? body.expiresAtUtc : null,
-    user: body.user ?? body.userInfo ?? null,
+    user: getSessionUser(body.user ?? body.userInfo, credentials.email),
   });
 }
 export function register(data: {

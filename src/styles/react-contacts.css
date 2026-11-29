@@ -14,6 +14,24 @@
   justify-content: space-between;
 }
 
+.crm-sidebar__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.crm-sidebar__soon-label {
+  padding: 2px 6px;
+  color: #cbd5e1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgb(203 213 225 / 35%);
+  border-radius: 999px;
+}
+
 .crm-sidebar__close {
   display: none;
 }
@@ -131,6 +149,13 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
+.crm-account__role {
+  margin: -6px 0 8px;
+  padding: 0 10px 8px;
+  color: #475569;
+  font-size: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
 .crm-account__menu a,
 .crm-account__menu button {
   display: block;
@@ -203,17 +228,218 @@
   border-radius: 8px;
 }
 
+.crm-soon {
+  display: grid;
+  max-width: 720px;
+  gap: 16px;
+  margin: 48px auto;
+  padding: clamp(28px, 6vw, 56px);
+  text-align: center;
+  background: #fff;
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 6%);
+}
+
+.crm-soon__eyebrow {
+  margin: 0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.crm-soon h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.crm-soon > p:not(.crm-soon__eyebrow) {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 16px;
+}
+
+.crm-soon__status {
+  color: #334155 !important;
+  font-weight: 700;
+}
+
+.crm-soon__action {
+  justify-self: center;
+  padding: 10px 16px;
+  color: #fff;
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+.crm-soon__action:hover {
+  color: #fff;
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+.team-page {
+  display: grid;
+  gap: 28px;
+}
+
+.team-page__intro,
+.team-panel__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.team-page__intro h2 {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+}
+
+.team-page__intro p,
+.team-panel__heading span {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.team-panel {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dbe4ef;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 6%);
+}
+
+.team-panel__heading {
+  padding: 22px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.team-panel__heading h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.team-page__state {
+  margin: 0;
+  padding: 24px;
+  color: #475569;
+}
+
+.team-page__state--error {
+  color: #991b1b;
+  background: #fff1f2;
+}
+
+.team-chart {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.team-chart__row {
+  display: grid;
+  grid-template-columns: minmax(130px, 220px) minmax(80px, 1fr) 44px;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-chart__name {
+  overflow: hidden;
+  padding: 0;
+  color: #1e293b;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.team-chart__name:hover {
+  text-decoration: underline;
+}
+
+.team-chart__track {
+  height: 14px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.team-chart__track span {
+  display: block;
+  height: 100%;
+  background: #334155;
+  border-radius: inherit;
+}
+
+.team-chart__row strong {
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.team-table {
+  min-width: 580px;
+  margin: 0;
+}
+
+.team-table th,
+.team-table td {
+  padding: 15px 24px;
+  vertical-align: middle;
+}
+
+.team-table th {
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.team-table td small {
+  display: block;
+  color: #64748b;
+}
+
+.team-table__role {
+  display: flex;
+  gap: 8px;
+}
+
+.team-table__role select {
+  min-width: 130px;
+}
+
+@media (max-width: 767px) {
+  .team-page__intro,
+  .team-panel__heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .team-chart__row {
+    grid-template-columns: minmax(90px, 120px) minmax(50px, 1fr) 32px;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
 .crm-overview {
   margin-top: 24px;
   color: #0f172a;
   font-family: "Manrope", system-ui, sans-serif;
-}
-.crm-overview__eyebrow {
-  color: #64748b;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .crm-overview h2 {
   margin: 0 0 8px;
@@ -221,7 +447,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
 }
-.crm-overview > p:not(.crm-overview__eyebrow) {
+.crm-overview > p {
   color: #64748b;
 }
 .crm-overview__metrics {

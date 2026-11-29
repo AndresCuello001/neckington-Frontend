@@ -37,7 +37,7 @@ export default function RecentContactsDashboard({
               </small>
             </div>
             <p className="contacts-banner__description">
-              Los últimos cinco contactos agregados a tu CRM.
+              Los últimos cinco contactos agregados a tu directorio.
             </p>
           </div>
           <button
